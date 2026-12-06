@@ -19,7 +19,7 @@
   display: flex;
   gap: 12px;
   margin-bottom: $spacing-xl;
-  background: rgba(26, 31, 46, 0.5);
+  background: $background-dark;
   padding: 0 $spacing-sm;
   border-radius: $radius-md;
   width: fit-content;
@@ -49,7 +49,7 @@
 }
 
 .chartCard {
-  background: rgba(26, 31, 46, 0.6);
+  background: $background-dark;
   border-radius: 0;
   padding: 28px;
   margin-bottom: 0;

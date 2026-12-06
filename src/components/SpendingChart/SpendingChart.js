@@ -66,12 +66,12 @@ function SpendingChart() {
       categories: chartData.categories,
       labels: {
         style: {
-          color: '#8B93A8',
+          color: '#B3AA9E',
           fontSize: '12px'
         }
       },
-      lineColor: 'rgba(139, 147, 168, 0.2)',
-      tickColor: 'rgba(139, 147, 168, 0.2)',
+      lineColor: '#3A3732',
+      tickColor: '#3A3732',
       visible: hasSpendingData
     },
     yAxis: {
@@ -80,23 +80,23 @@ function SpendingChart() {
       },
       labels: {
         style: {
-          color: '#8B93A8',
+          color: '#B3AA9E',
           fontSize: '12px'
         },
         formatter: function() {
           return '€' + this.value;
         }
       },
-      gridLineColor: hasSpendingData ? 'rgba(139, 147, 168, 0.1)' : 'transparent',
-      lineColor: 'rgba(139, 147, 168, 0.2)',
-      tickColor: 'rgba(139, 147, 168, 0.2)',
+      gridLineColor: hasSpendingData ? '#3A3732' : 'transparent',
+      lineColor: '#3A3732',
+      tickColor: '#3A3732',
       visible: hasSpendingData
     },
     tooltip: {
-      backgroundColor: 'rgba(26, 31, 46, 0.9)',
+      backgroundColor: '#262420',
       borderRadius: 8,
       style: {
-        color: '#FFFFFF'
+        color: '#F4EFE8'
       },
       formatter: chartData.tooltipFormatter
     },
@@ -114,8 +114,8 @@ function SpendingChart() {
       name: chartData.title,
       data: chartData.data.map((item, index) => ({
         y: item.amount,
-        color: selectedPeriod === 'monthly' && index === 2 ? 'rgba(0, 217, 255, 0.8)' : 'rgba(139, 147, 168, 0.4)',
-        borderColor: selectedPeriod === 'monthly' && index === 2 ? '#00D9FF' : 'rgba(139, 147, 168, 0.6)'
+        color: selectedPeriod === 'monthly' && index === 2 ? '#F2A93B' : 'rgba(179, 170, 158, 0.4)',
+        borderColor: selectedPeriod === 'monthly' && index === 2 ? '#F2A93B' : '#3A3732'
       })),
       borderWidth: 1.5,
       borderRadius: 6

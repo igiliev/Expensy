@@ -90,7 +90,7 @@
 }
 
 .emptyQuickStart {
-  background: rgba(35, 43, 60, 0.4);
+  background: $background-card;
   backdrop-filter: blur(10px);
   border: 1px solid $border-color;
   border-radius: $radius-xl;

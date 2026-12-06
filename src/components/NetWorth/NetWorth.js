@@ -90,7 +90,6 @@ function NetWorth() {
   );
   const currentMonthProfit = totals.currentMonthIncome - totals.currentMonthExpenses;
   const previousMonthProfit = totals.previousMonthIncome - totals.previousMonthExpenses;
-  const incomeChange = getPercentChange(totals.currentMonthIncome, totals.previousMonthIncome);
   const expenseChange = getPercentChange(totals.currentMonthExpenses, totals.previousMonthExpenses);
   const growthRate = getPercentChange(currentMonthProfit, previousMonthProfit);
   const isProfitPositive = currentMonthProfit >= 0;
@@ -99,17 +98,15 @@ function NetWorth() {
     <section className={styles.netWorthCard} aria-label="Net worth summary">
       <article className={`${styles.metricCard} ${styles.incomeCard}`}>
         <div>
-          <span className={styles.metricLabel}>Total Income</span>
-          <div className={`${styles.metricValue} ${styles.incomeValue}`}>
-            {formatCurrency(totals.currentMonthIncome)}
-          </div>
-          <div className={`${styles.metricChange} ${styles.incomeTrend}`}>
-            <TrendingUp aria-hidden="true" focusable="false" />
-            {formatPercentChange(incomeChange)} vs last month
+          <span className={styles.metricLabel}>Money Left</span>
+          <div className={`${styles.metricValue} ${isProfitPositive ? styles.incomeValue : styles.expenseValue}`}>
+            {formatCurrency(currentMonthProfit)}
           </div>
         </div>
-        <div className={styles.metricIcon}>
-          <TrendingUp aria-hidden="true" focusable="false" />
+        <div className={`${styles.metricIcon} ${isProfitPositive ? '' : styles.expenseIcon}`}>
+          {isProfitPositive
+            ? <TrendingUp aria-hidden="true" focusable="false" />
+            : <TrendingDown aria-hidden="true" focusable="false" />}
         </div>
       </article>
 
@@ -148,9 +145,9 @@ function NetWorth() {
             </strong>
           </div>
           <div className={styles.stripStat}>
-            <span className={styles.stripLabel}>MTD Profit</span>
-            <strong className={isProfitPositive ? styles.positive : styles.negative}>
-              {isProfitPositive ? '+' : ''}{formatCurrency(currentMonthProfit)}
+            <span className={styles.stripLabel}>Total Income</span>
+            <strong className={styles.positive}>
+              {formatCurrency(totals.currentMonthIncome)}
             </strong>
           </div>
         </div>

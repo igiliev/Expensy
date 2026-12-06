@@ -8,6 +8,7 @@ import EmptyState from '../../components/EmptyState/EmptyState';
 import { useExpense } from '../../contexts/ExpenseContext';
 import { useAuth } from '../../contexts/AuthContext';
 import styles from './Home.module.scss';
+import { getMonthlyPerformance } from './performance';
 
 function Home() {
   const modalRef = useRef();
@@ -17,6 +18,9 @@ function Home() {
     ? expenseData.allTransactions.length > 0
     : expenseData.transactions && expenseData.transactions.length > 0;
   const isLoading = initializing || loading;
+  const performanceMessage = getMonthlyPerformance(
+    expenseData.allTransactions || expenseData.transactions || []
+  );
 
   const handleAddTransaction = () => {
     if (modalRef.current) {
@@ -41,12 +45,8 @@ function Home() {
             <div className={styles.pageTitleInner}>
               <h1 className={styles.pageTitleHeading}>Financial Overview</h1>
               <p className={styles.pageTitleSubtitle}>
-                Your performance is up 12.4% this month. Manage your transactions and track wealth growth effortlessly.
+                {performanceMessage} Manage your transactions and track wealth growth effortlessly.
               </p>
-            </div>
-            <div className={styles.timePeriodCard} aria-label="Current time period">
-              <span className={styles.timePeriodLabel}>Time Period</span>
-              <span className={styles.timePeriodValue}>This Month</span>
             </div>
           </header>
 

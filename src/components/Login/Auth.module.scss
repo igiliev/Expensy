@@ -2,7 +2,7 @@
 
 .authPage {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
-  background: linear-gradient(135deg, #0F1419 0%, #1A1F2E 100%);
+  background: $background-dark;
   color: $text-primary;
   min-height: 100vh;
   display: flex;
@@ -56,7 +56,7 @@
 }
 
 .authBox {
-  background: rgba(35, 43, 60, 0.4);
+  background: $background-card;
   backdrop-filter: blur(10px);
   border: 1px solid $border-color;
   border-radius: $radius-2xl;
@@ -97,7 +97,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-bottom: $spacing-xl;
-  background: rgba(26, 31, 46, 0.5);
+  background: $background-dark;
   padding: $spacing-sm;
   border-radius: $radius-md;
 }
@@ -145,8 +145,8 @@
 .formInput {
   width: 100%;
   padding: 14px $spacing-md;
-  background: rgba(15, 20, 25, 0.5);
-  border: 1px solid rgba(139, 147, 168, 0.15);
+  background: $background-dark;
+  border: 1px solid $border-color;
   border-radius: $radius-md;
   color: $text-primary;
   font-size: $font-sm;
@@ -155,20 +155,20 @@
   font-family: inherit;
 
   &::placeholder {
-    color: rgba(139, 147, 168, 0.6);
+    color: $text-secondary;
   }
 
   &:focus {
     outline: none;
     border-color: $primary-cyan;
-    background: rgba(15, 20, 25, 0.7);
+    background: $background-input-focus;
     box-shadow: 0 0 0 3px rgba($primary-cyan, 0.1);
   }
 
   &:-webkit-autofill,
   &:-webkit-autofill:hover,
   &:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0 1000px rgba(15, 20, 25, 0.5) inset;
+    -webkit-box-shadow: 0 0 0 1000px $background-dark inset;
     -webkit-text-fill-color: $text-primary;
   }
 }
@@ -201,7 +201,7 @@
 .errorMessage {
   display: none;
   font-size: 13px;
-  color: #F87171;
+  color: $expense-color;
   margin-top: 6px;
   font-weight: 500;
 
@@ -240,8 +240,8 @@
   height: 18px;
   cursor: pointer;
   appearance: none;
-  background: rgba(15, 20, 25, 0.5);
-  border: 1px solid rgba(139, 147, 168, 0.15);
+  background: $background-dark;
+  border: 1px solid $border-color;
   border-radius: 6px;
   transition: all $transition-fast;
   display: flex;
@@ -326,7 +326,7 @@
 .dividerLine {
   flex: 1;
   height: 1px;
-  background: rgba(139, 147, 168, 0.15);
+  background: $background-card-hover;
 }
 
 .dividerText {
@@ -343,8 +343,8 @@
 
 .btnSocial {
   padding: 14px $spacing-md;
-  border: 1px solid rgba(139, 147, 168, 0.15);
-  background: rgba(15, 20, 25, 0.5);
+  border: 1px solid $border-color;
+  background: $background-dark;
   border-radius: $radius-md;
   color: $text-primary;
   font-weight: 600;
@@ -358,7 +358,7 @@
 
   &:hover {
     border-color: $border-color-medium;
-    background: rgba(15, 20, 25, 0.7);
+    background: $background-input-focus;
   }
 }
 

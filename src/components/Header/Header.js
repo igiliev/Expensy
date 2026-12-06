@@ -116,7 +116,7 @@ function Header({ onAddTransaction }) {
                 <button
                   onClick={handleLogout}
                   className={styles.logoutButton}
-                  title="Logout"
+                  title="Log out"
                 >
                   <svg
                     className={styles.logoutIcon}
@@ -128,7 +128,7 @@ function Header({ onAddTransaction }) {
                     <path d="M16 17l5-5-5-5" />
                     <path d="M21 12H9" />
                   </svg>
-                  Logout
+                  Log out
                 </button>
               </div>
             </>

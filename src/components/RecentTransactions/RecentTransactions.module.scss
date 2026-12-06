@@ -33,16 +33,16 @@
   }
 
   &::-webkit-scrollbar-track {
-    background: rgba(139, 147, 168, 0.1);
+    background: $background-dark;
     border-radius: 3px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background: rgba(139, 147, 168, 0.3);
+    background: $border-color;
     border-radius: 3px;
 
     &:hover {
-      background: rgba(139, 147, 168, 0.5);
+      background: $text-secondary;
     }
   }
 }
@@ -181,7 +181,7 @@
 
 .paginationButton,
 .paginationPage {
-  border: 1px solid rgba(139, 147, 168, 0.24);
+  border: 1px solid $border-color;
   background: $background-card;
   color: $text-primary;
   cursor: pointer;
@@ -215,7 +215,7 @@
   &.active {
     @include button-blue-surface;
     border-color: $primary-cyan;
-    color: white;
+    color: $text-dark;
   }
 }
 

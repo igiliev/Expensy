@@ -29,7 +29,7 @@
 }
 
 .modalContent {
-  background: linear-gradient(135deg, rgba(26, 31, 46, 0.95) 0%, rgba(35, 43, 60, 0.95) 100%);
+  background: $background-modal;
   border-radius: $radius-2xl;
   padding: 0;
   width: 90%;
@@ -54,7 +54,7 @@
 .modalHeader {
   display: flex;
   align-items: center;
-  color: #fff;
+  color: $text-primary;
   justify-content: space-between;
   padding: 28px $spacing-xl;
   border-bottom: 1px solid $border-color;
@@ -73,7 +73,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(139, 147, 168, 0.1);
+  background: $background-card-hover;
   border: none;
   color: $text-primary;
   font-size: $font-2xl;
@@ -84,7 +84,7 @@
   transition: all $transition-fast;
 
   &:hover {
-    background: rgba(139, 147, 168, 0.2);
+    background: $background-card;
     transform: scale(1.05);
   }
 }
@@ -265,12 +265,12 @@
 }
 
 .btnModalCancel {
-  background: rgba(139, 147, 168, 0.1);
+  background: $background-card-hover;
   color: $text-primary;
   border: 1px solid $border-color-light;
 
   &:hover {
-    background: rgba(139, 147, 168, 0.15);
+    background: $background-card;
     border-color: $border-color-medium;
   }
 }

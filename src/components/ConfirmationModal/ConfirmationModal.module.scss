@@ -22,14 +22,14 @@
   overflow: hidden;
   border: 1px solid $border-color-light;
   border-radius: $radius-lg;
-  background: linear-gradient(135deg, rgba(20, 23, 38, 0.98), rgba(35, 43, 60, 0.98));
+  background: $background-modal;
   box-shadow: $shadow-lg;
   animation: modalEnter $transition-base;
 }
 
 .accentLine {
   height: 3px;
-  background: linear-gradient(90deg, $primary-cyan, $income-color);
+  background: $primary-cyan;
 }
 
 .modalBody {
@@ -68,12 +68,12 @@
 
 .cancelButton {
   border: 1px solid $border-color-light;
-  background: rgba(139, 147, 168, 0.1);
+  background: $background-card-hover;
   color: $text-primary;
 
   &:hover {
     border-color: $border-color-medium;
-    background: rgba(139, 147, 168, 0.16);
+    background: $background-card;
   }
 }
 

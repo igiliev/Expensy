@@ -75,7 +75,7 @@ const AddTransactionModal = forwardRef((props, ref) => {
     // Create transaction object
     const transaction = {
       id: Date.now(), // Simple ID generation
-      iconBg: transactionType === 'income' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(0, 217, 255, 0.1)',
+      iconBg: transactionType === 'income' ? '#2A3A2F' : '#3E2A27',
       name: description,
       category: category.name,
       date: new Date(date).toLocaleDateString('en-US', {

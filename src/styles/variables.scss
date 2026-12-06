@@ -1,33 +1,36 @@
-// Color Variables
-$white: #FFFFFF;
+// Warm Graphite palette from design/claude-design(dark).html
+$white: #F4EFE8;
 
-$primary-cyan: #00D9FF;
-$primary-cyan-dark: #0099CC;
-$primary-cyan-hover: #00B8D4;
+$primary-cyan: #F2A93B;
+$primary-cyan-dark: #F2A93B;
+$primary-cyan-hover: #F2A93B;
 
 $button-blue-bg: $primary-cyan;
-$button-blue-hover-bg: #93efff;
-$button-blue-gradient-bg: linear-gradient(135deg, $primary-cyan, $primary-cyan-dark);
+$button-blue-hover-bg: $primary-cyan;
+$button-blue-gradient-bg: $primary-cyan;
 
-$background-dark: #08090e;
-$background-section: #141726;
-$background-card: #2a304e;
-$background-card-hover: #21253a;
-$background-nav: rgba(15, 20, 25, 0.95);
-$background-modal: rgba(26, 31, 46, 0.95);
-$background-input: rgba(26, 31, 46, 0.4);
-$background-input-focus: rgba(26, 31, 46, 0.6);
+$background-dark: #1A1917;
+$background-section: #262420;
+$background-card: #262420;
+$background-card-hover: #211F1C;
+$background-nav: #211F1C;
+$background-modal: #262420;
+$background-input: #1A1917;
+$background-input-focus: #211F1C;
 
-$text-primary: $white;
-$text-secondary: #8B93A8;
-$text-dark: #0F1419;
+$text-primary: #F4EFE8;
+$text-secondary: #B3AA9E;
+$text-dark: #1A1917;
 
-$border-color: rgba(139, 147, 168, 0.1);
-$border-color-light: rgba(139, 147, 168, 0.2);
-$border-color-medium: rgba(139, 147, 168, 0.3);
+$border-color: #3A3732;
+$border-color-light: #3A3732;
+$border-color-medium: #3A3732;
 
-$income-color: #10B981;
-$expense-color: #EF4444;
+$income-color: #5BD18B;
+$expense-color: #FF8A7A;
+$income-surface: #2A3A2F;
+$expense-surface: #3E2A27;
+$accent-surface: #3A3020;
 
 // Spacing
 $spacing-xs: 4px;
@@ -65,7 +68,7 @@ $transition-base: 0.3s ease;
 
 // Shadows
 $shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
-$shadow-md: 0 8px 24px rgba(0, 217, 255, 0.3);
+$shadow-md: 0 8px 24px rgba(242, 169, 59, 0.2);
 $shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
 
 // Z-index

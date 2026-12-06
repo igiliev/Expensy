@@ -85,7 +85,7 @@ function BudgetChart() {
           enabled: true,
           format: '<b>{point.name}</b>',
           style: {
-            color: 'rgba(255, 255, 255, 0.8)',
+            color: '#F4EFE8',
             fontSize: '12px'
           }
         },
@@ -102,7 +102,7 @@ function BudgetChart() {
         {
           name: 'No spending data',
           y: 100,
-          color: 'rgba(139, 147, 168, 0.15)'
+          color: '#3A3020'
         }
       ]
     }],

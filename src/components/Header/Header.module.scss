@@ -1,7 +1,7 @@
 @import '../../styles/variables.scss';
 
 .navbar {
-  background: #071126;
+  background: $background-nav;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba($primary-cyan, 0.08);
   padding: 0 clamp($spacing-lg, 4vw, 72px);
@@ -50,7 +50,7 @@
     padding: 0 $spacing-smd;
     max-height: 0;
     overflow: hidden;
-    background: rgba(15, 20, 25, 0.98);
+    background: $background-nav;
     border-bottom: 1px solid transparent;
     box-shadow: 0 18px 34px rgba(0, 0, 0, 0);
     opacity: 0;
@@ -150,7 +150,7 @@
     justify-content: flex-start;
     padding: 0 $spacing-md;
     border-radius: $radius-lg;
-    background: rgba(35, 43, 60, 0.5);
+    background: $background-card;
 
     &:hover {
       background: rgba($primary-cyan, 0.1);
@@ -202,8 +202,8 @@
 }
 
 .resetMonthButton {
-  background: #f3f4f6;
-  color: #111827;
+  background: $background-card;
+  color: $text-primary;
   padding: $spacing-smd $spacing-lg;
   border-radius: $radius-lg;
   font-size: $font-sm;
@@ -212,10 +212,10 @@
   transition: all $transition-fast;
   display: flex;
   align-items: center;
-  border: 1px solid #d1d5db;
+  border: 1px solid $border-color;
 
   &:hover {
-    background: #e5e7eb;
+    background: $background-card-hover;
   }
 
   @media (max-width: 1024px) {
@@ -249,7 +249,7 @@
 
 .welcomeText {
   font-size: $font-sm;
-  color: #e5e7eb;
+  color: $text-primary;
 
   @media (max-width: 1024px) {
     overflow: hidden;
@@ -267,7 +267,7 @@
   padding: 0;
   border: 1px solid $border-color-light;
   border-radius: $radius-sm;
-  background: rgba(35, 43, 60, 0.55);
+  background: $background-card;
   cursor: pointer;
   place-items: center;
   transition:
