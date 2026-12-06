@@ -3,11 +3,10 @@
 .netWorthCard {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: minmax(180px, 1fr) minmax(86px, auto);
+  grid-template-rows: auto auto;
   gap: $spacing-lg;
   width: 100%;
-  height: 100%;
-  min-height: 460px;
+  min-width: 0;
 }
 
 .metricCard,
@@ -19,12 +18,13 @@
 
 .metricCard {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-xl;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
   min-width: 0;
-  padding: clamp($spacing-xl, 4vw, $spacing-4xl);
-  border-radius: $radius-lg;
+  min-height: 254px;
+  padding: $spacing-md;
+  border-radius: $radius-xl;
 }
 
 .incomeCard {
@@ -39,27 +39,29 @@
   box-shadow: inset 0 4px 0 $expense-color;
 }
 
+.metricHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+}
+
 .metricLabel,
 .stripLabel {
   display: block;
   color: $text-secondary;
-  font-size: $font-base;
+  font-size: $font-sm;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   line-height: 1.4;
   text-transform: uppercase;
   text-align: left;
-
-    @media (max-width: 768px) {
-      text-align: center;
-    }
 }
 
 .metricValue {
-  margin-top: $spacing-md;
-  font-size: clamp(30px, 3vw, 40px);
+  font-size: clamp(36px, 4vw, 46px);
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
   white-space: nowrap;
 }
 
@@ -76,19 +78,126 @@
 }
 
 .metricChange {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: $font-xs;
+  font-weight: 700;
+}
+
+.progressLabel {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: $income-surface;
+  color: $income-color;
+  font-size: $font-xs;
+  font-weight: 700;
+}
+
+.expenseTrend {
+  background: $expense-surface;
+}
+
+.progressTrack {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: $income-surface;
+
+  &::before {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $income-color;
+    content: '';
+    transform: translateY(-50%);
+  }
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: $income-color;
+  transition: width $transition-base;
+}
+
+.moneyLeftStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $spacing-md;
+  margin-top: auto;
+  padding-top: $spacing-md;
+  border-top: 1px solid $border-color;
+
+  > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  span {
+    color: $text-secondary;
+    font-size: 11px;
+  }
+
+  strong {
+    overflow: hidden;
+    color: $text-primary;
+    font-size: $font-sm;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.expenseCategoryList {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expenseCategory {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
   align-items: center;
-  gap: $spacing-xs;
-  margin-top: $spacing-xl;
+  gap: $spacing-sm;
+  min-width: 0;
+  font-size: $font-sm;
+}
+
+.categoryDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.categoryName {
+  overflow: hidden;
+  color: $text-secondary;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.categoryAmount {
+  color: $text-primary;
   font-size: $font-sm;
   font-weight: 700;
+}
 
-  svg {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    stroke-width: 2.5;
-  }
+.noExpenseCategories {
+  color: $text-secondary;
+  font-size: $font-sm;
 }
 
 .metricIcon,
@@ -103,8 +212,8 @@
 }
 
 .metricIcon {
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
 
   svg {
     width: 20px;
@@ -186,12 +295,6 @@
   }
 }
 
-@media (max-width: 1024px) {
-  .netWorthCard {
-    min-height: 0;
-  }
-}
-
 @media (max-width: 768px) {
   .netWorthCard {
     grid-template-columns: 1fr;
@@ -202,6 +305,10 @@
     grid-column: auto;
     align-items: center;
     flex-direction: column;
+  }
+
+  .metricCard {
+    min-height: 230px;
   }
 
   .stripStats {
@@ -218,10 +325,11 @@
   }
 
   .metricCard {
-    min-height: 164px;
+    min-height: 220px;
   }
 
   .metricValue {
+    font-size: $font-4xl;
     white-space: normal;
   }
 
