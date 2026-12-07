@@ -19,7 +19,8 @@ const defaultCategories = [
   { id: 'entertainment', name: 'Entertainment', amount: 0, progress: 0 },
   { id: 'food', name: 'Food', amount: 0, progress: 0 },
   { id: 'transport', name: 'Transport', amount: 0, progress: 0 },
-  { id: 'slava', name: 'Slava', amount: 0, progress: 0 }
+  { id: 'slava', name: 'Slava', amount: 0, progress: 0 },
+  { id: 'savings', name: 'Savings', amount: 0, progress: 0 }
 ];
 
 const categoryMapping = {
@@ -30,6 +31,7 @@ const categoryMapping = {
   'Food': 'food',
   'Transport': 'transport',
   'Slava': 'slava',
+  'Savings': 'savings',
   'Utilities': 'bills',
   'Food & Dining': 'food',
   'Transportation': 'transport'

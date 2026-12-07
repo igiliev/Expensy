@@ -19,7 +19,8 @@ const AddTransactionModal = forwardRef((props, ref) => {
     { id: 'entertainment', name: 'Entertainment' },
     { id: 'food', name: 'Food' },
     { id: 'transport', name: 'Transport' },
-    { id: 'slava', name: 'Slava' }
+    { id: 'slava', name: 'Slava' },
+    { id: 'savings', name: 'Savings' }
   ];
 
   const incomeCategories = [

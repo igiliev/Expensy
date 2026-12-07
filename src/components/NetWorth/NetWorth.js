@@ -33,7 +33,8 @@ const categoryColors = {
   Entertainment: '#00D9FF',
   Food: '#10B981',
   Transport: '#6366F1',
-  Slava: '#EC4899'
+  Slava: '#EC4899',
+  Savings: '#8B5CF6'
 };
 
 const getCategoryTotals = (transactions) => transactions.reduce((totals, transaction) => {

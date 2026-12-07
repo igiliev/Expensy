@@ -42,6 +42,7 @@ const expenseSchema = new mongoose.Schema({
         'Food': '🍔',
         'Transport': '🚗',
         'Slava': '👩',
+        'Savings': '🐷',
         'Salary': '💰',
         'Other': '💵'
       };

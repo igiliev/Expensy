@@ -16,7 +16,8 @@ function BudgetChart() {
     entertainment: '#00D9FF',
     food: '#10B981',
     transport: '#6366F1',
-    slava: '#EC4899'
+    slava: '#EC4899',
+    savings: '#8B5CF6'
   };
 
   // Calculate category totals for current month
@@ -40,6 +41,7 @@ function BudgetChart() {
         'Food': 'food',
         'Transport': 'transport',
         'Slava': 'slava',
+        'Savings': 'savings',
         'Utilities': 'bills',
         'Food & Dining': 'food',
         'Transportation': 'transport'

@@ -21,6 +21,7 @@ export const categoryIconMap = {
   Food: Utensils,
   Transport: Car,
   Slava: UserRound,
+  Savings: Coins,
   Salary: CircleDollarSign,
   Other: Wallet,
   Utilities: ReceiptText,
@@ -36,6 +37,7 @@ export const defaultCategoryIconMap = {
   food: Utensils,
   transport: Car,
   slava: UserRound,
+  savings: Coins,
   salary: CircleDollarSign,
   'other-income': Wallet
 };
