@@ -129,6 +129,68 @@ router.post('/', auth, [
   }
 });
 
+// @route   POST /api/expenses/import
+// @desc    Import a batch of normalized transactions for authenticated user
+// @access  Private
+router.post('/import', auth, async (req, res) => {
+  try {
+    const { transactions } = req.body;
+    if (!Array.isArray(transactions) || transactions.length === 0 || transactions.length > 1000) {
+      return res.status(400).json({
+        success: false,
+        message: 'Provide between 1 and 1000 transactions to import'
+      });
+    }
+
+    const importedTransactions = [];
+    for (let index = 0; index < transactions.length; index += 1) {
+      const transaction = transactions[index];
+      const amount = Number(transaction?.amount);
+      const date = new Date(transaction?.date);
+      const description = typeof transaction?.description === 'string'
+        ? transaction.description.trim()
+        : '';
+      const category = typeof transaction?.category === 'string'
+        ? transaction.category.trim()
+        : '';
+
+      if (!['income', 'expense'].includes(transaction?.type)
+        || !Number.isFinite(amount)
+        || amount <= 0
+        || amount > Number.MAX_SAFE_INTEGER
+        || !description
+        || description.length > 500
+        || !category
+        || category.length > 100
+        || Number.isNaN(date.getTime())) {
+        return res.status(400).json({
+          success: false,
+          message: `Transaction ${index + 1} is invalid`
+        });
+      }
+
+      importedTransactions.push({
+        user: req.user._id,
+        type: transaction.type,
+        amount,
+        category,
+        description,
+        date
+      });
+    }
+
+    const savedTransactions = await Expense.insertMany(importedTransactions);
+    res.status(201).json({
+      success: true,
+      message: `${savedTransactions.length} transactions imported`,
+      data: savedTransactions.map(formatExpenseForFrontend)
+    });
+  } catch (error) {
+    console.error('Import expenses error:', error);
+    res.status(500).json({ success: false, message: 'Server error while importing expenses' });
+  }
+});
+
 // @route   DELETE /api/expenses/:id
 // @desc    Delete an expense by ID for authenticated user
 // @access  Private

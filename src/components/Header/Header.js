@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useExpense } from '../../contexts/ExpenseContext';
 import ConfirmationModal from '../ConfirmationModal/ConfirmationModal';
+import ImportTransactionsModal from '../ImportTransactionsModal/ImportTransactionsModal';
 import logo from '../../images/expensy-logo.svg';
 import styles from './Header.module.scss';
 
@@ -10,6 +11,7 @@ function Header({ onAddTransaction }) {
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const { user, logout } = useAuth();
   const { resetCurrentMonth } = useExpense();
 
@@ -26,6 +28,11 @@ function Header({ onAddTransaction }) {
   const handleAddTransaction = () => {
     setIsMobileMenuOpen(false);
     onAddTransaction();
+  };
+
+  const handleImportTransactions = () => {
+    setIsMobileMenuOpen(false);
+    setIsImportOpen(true);
   };
 
   const confirmResetMonth = () => {
@@ -97,6 +104,13 @@ function Header({ onAddTransaction }) {
                   Welcome, {user.email}
                 </span>
                 <button
+                  type="button"
+                  onClick={handleImportTransactions}
+                  className={styles.importButton}
+                >
+                  Import CSV
+                </button>
+                <button
                   onClick={handleResetMonth}
                   className={styles.resetMonthButton}
                   title="Reset month"
@@ -153,6 +167,7 @@ function Header({ onAddTransaction }) {
         onConfirm={confirmLogout}
         onCancel={() => setIsLogoutModalOpen(false)}
       />
+      <ImportTransactionsModal isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} />
     </>
   );
 }

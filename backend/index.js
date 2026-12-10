@@ -73,6 +73,7 @@ if (process.env.NODE_ENV === 'development') {
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/expenses', require('./routes/expenses'));
+app.use('/api/category-rules', require('./routes/categoryRules'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

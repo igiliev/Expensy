@@ -182,6 +182,31 @@
   }
 }
 
+.importButton {
+  min-height: 44px;
+  padding: 0 $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  background: $background-card;
+  color: $text-primary;
+  cursor: pointer;
+  font-size: $font-sm;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background: $background-card-hover;
+    border-color: $primary-cyan;
+  }
+
+  @media (max-width: 1024px) {
+    display: inline-flex;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .mobileAddButton {
   display: none;
   height: 44px;
@@ -245,6 +270,13 @@
   display: flex;
   gap: 20px;
   align-items: center;
+
+  @media (max-width: 1024px) {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
 }
 
 .welcomeText {

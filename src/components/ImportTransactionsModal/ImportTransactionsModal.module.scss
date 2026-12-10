@@ -1,0 +1,441 @@
+@import '../../styles/variables.scss';
+
+.modalOverlay {
+  border: 0;
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+  background: rgba(0, 0, 0, 0.72);
+  color: $text-primary;
+  backdrop-filter: blur(6px);
+}
+
+.modalContent {
+  width: min(100%, 900px);
+  max-height: min(90vh, 900px);
+  overflow: auto;
+  border: 1px solid $border-color;
+  border-radius: $radius-xl;
+  background: $background-modal;
+  box-shadow: $shadow-lg;
+}
+
+.modalHeader {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1px solid $border-color;
+  background: $background-modal;
+
+  h2 {
+    font-size: $font-2xl;
+    line-height: 1.2;
+  }
+
+  p {
+    margin-top: $spacing-xs;
+    color: $text-secondary;
+    font-size: $font-sm;
+    line-height: 1.5;
+  }
+}
+
+.closeButton {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  background: $background-card;
+  color: $text-primary;
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+}
+
+.fileIntro,
+.fileSummary,
+.stageSummary {
+  color: $text-secondary;
+  font-size: $font-sm;
+  line-height: 1.5;
+}
+
+.fileLabel {
+  margin-bottom: -$spacing-sm;
+  color: $text-primary;
+  font-size: $font-sm;
+  font-weight: 600;
+}
+
+.fileInput {
+  width: 100%;
+  min-height: 44px;
+  padding: $spacing-sm;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  background: $background-dark;
+  color: $text-primary;
+  font: inherit;
+}
+
+.reviewList {
+  display: flex;
+  max-height: 52vh;
+  flex-direction: column;
+  gap: $spacing-sm;
+  overflow-y: auto;
+  padding-right: $spacing-xs;
+}
+
+.transactionItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $spacing-md;
+  align-items: start;
+  padding: $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  background: $background-card;
+}
+
+.transactionItemActive {
+  border-color: $primary-cyan;
+  background: rgba($primary-cyan, 0.045);
+}
+
+.transactionDetails {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: $spacing-xs $spacing-sm;
+  align-items: center;
+
+  strong {
+    overflow: hidden;
+    color: $text-primary;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  span {
+    grid-column: 1;
+    color: $text-secondary;
+    font-size: $font-xs;
+  }
+
+  b {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: $font-sm;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.incomeAmount {
+  color: $income-color;
+}
+
+.expenseAmount {
+  color: $expense-color;
+}
+
+.categoryPicker {
+  min-width: 0;
+
+  summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: 0 $spacing-md;
+    border: 1px solid $border-color-light;
+    border-radius: $radius-md;
+    background: $background-input;
+    color: $text-primary;
+    cursor: pointer;
+    font-size: $font-sm;
+    font-weight: 600;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      width: 8px;
+      height: 8px;
+      margin-left: auto;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      content: '';
+      transform: rotate(45deg) translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary-cyan;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.categoryPickerActive summary {
+  border-color: $primary-cyan;
+  background: rgba($primary-cyan, 0.1);
+  color: $primary-cyan;
+}
+
+.categoryMissing {
+  color: $text-secondary !important;
+}
+
+.categorySelected {
+  border-color: $primary-cyan !important;
+  color: $primary-cyan !important;
+}
+
+.selectedCategoryIcon {
+  display: grid;
+  place-items: center;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+}
+
+.categoryButton {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  border: 2px solid $border-color-light;
+  border-radius: $radius-md;
+  background: $background-input;
+  color: $text-primary;
+  cursor: pointer;
+  font-size: $font-sm;
+  font-weight: 500;
+  text-align: center;
+  transition: all $transition-fast;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    color: $text-secondary;
+  }
+
+  span {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover {
+    border-color: $border-color-medium;
+    background: $background-input-focus;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-cyan;
+    outline-offset: 2px;
+  }
+}
+
+.categoryButtonActive {
+  border-color: $primary-cyan;
+  background: rgba($primary-cyan, 0.1);
+  color: $primary-cyan;
+
+  svg {
+    color: $primary-cyan;
+  }
+}
+
+.skippedRows {
+  padding: $spacing-md;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  background: $background-card;
+
+  h3 {
+    color: $text-primary;
+    font-size: $font-sm;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    margin: $spacing-md 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  p {
+    color: $text-secondary;
+    font-size: $font-xs;
+    line-height: 1.4;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+    color: $text-primary;
+    font-size: $font-sm;
+  }
+
+  input {
+    accent-color: $primary-cyan;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-top: $spacing-sm;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.primaryButton {
+  border: 1px solid $primary-cyan;
+  background: $primary-cyan;
+  color: $text-dark;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.secondaryButton {
+  border: 1px solid $border-color;
+  background: $background-card;
+  color: $text-primary;
+}
+
+.completeMessage {
+  padding: $spacing-lg;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  background: $background-card;
+
+  h3 {
+    color: $income-color;
+    font-size: $font-lg;
+  }
+
+  p {
+    margin-top: $spacing-sm;
+    color: $text-secondary;
+  }
+}
+
+.noticeMessage,
+.errorMessage {
+  margin: 0 $spacing-xl $spacing-lg;
+  font-size: $font-sm;
+  line-height: 1.5;
+}
+
+.noticeMessage {
+  color: $text-secondary;
+}
+
+.errorMessage {
+  color: $expense-color;
+}
+
+@media (max-width: 640px) {
+  .modalOverlay {
+    align-items: flex-end;
+    padding: $spacing-sm;
+  }
+
+  .modalContent {
+    max-height: 94vh;
+    border-radius: $radius-lg;
+  }
+
+  .modalHeader,
+  .modalBody {
+    padding: $spacing-md;
+  }
+
+  .modalHeader h2 {
+    font-size: $font-xl;
+  }
+
+  .transactionItem {
+    grid-template-columns: 1fr;
+  }
+
+  .categoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviewList {
+    max-height: 54vh;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .noticeMessage,
+  .errorMessage {
+    margin-right: $spacing-md;
+    margin-left: $spacing-md;
+  }
+}

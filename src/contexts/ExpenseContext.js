@@ -297,6 +297,28 @@ export const ExpenseProvider = ({ children }) => {
     }
   }, [apiRequest]);
 
+  const importTransactions = useCallback(async (transactions) => {
+    const apiTransactions = transactions.map(transaction => ({
+      type: transaction.type,
+      amount: Math.abs(Number(transaction.amount)),
+      category: transaction.category,
+      description: transaction.description,
+      date: transaction.dateISO
+    }));
+
+    const response = await apiRequest('/api/expenses/import', {
+      method: 'POST',
+      body: JSON.stringify({ transactions: apiTransactions })
+    });
+
+    setExpenseData(prev => ({
+      ...prev,
+      transactions: [...response.data, ...prev.transactions]
+    }));
+
+    return response.data;
+  }, [apiRequest]);
+
   // Delete a transaction by ID
   const deleteTransaction = useCallback(async (transactionId) => {
     try {
@@ -345,6 +367,7 @@ export const ExpenseProvider = ({ children }) => {
     error,
     resetCurrentMonth,
     addTransaction,
+    importTransactions,
     deleteTransaction,
     fetchExpenses
   }), [
@@ -361,6 +384,7 @@ export const ExpenseProvider = ({ children }) => {
     error,
     resetCurrentMonth,
     addTransaction,
+    importTransactions,
     deleteTransaction,
     fetchExpenses
   ]);
